@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block title %}Water Source Mapping{% endblock %}
+
+{% block content %}
+<h1>Water Source Mapping</h1>
+<p>Click on the map to mark a nearby water source location.</p>
+
+<div id="map" style="height: 500px; width: 100%; border: 1px solid #ccc;"></div>
+
+<!-- Pass Django values to JS using data attributes -->
+<div id="user-data" data-authenticated="{{ request.user.is_authenticated }}" data-role="{{ request.user.role }}"></div>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+    // Retrieve user info from data-attributes in HTML
+    const userData = document.getElementById('user-data');
+    const isAuthenticated = userData.getAttribute('data-authenticated') === 'True';
+    const userRole = userData.getAttribute('data-role');
+
+    // Check if the user is an NGO
+    const isUserNGO = isAuthenticated && userRole.toLowerCase() === 'ngo';
+
+    const map = L.map('map').setView([20.5937, 78.9629], 5);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18,
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    const sources = JSON.parse('{{ sources_json|escapejs }}');
+
+    // Display all water sources as markers on the map
+    sources.forEach(source => {
+        const marker = L.marker([source.latitude, source.longitude]).addTo(map);
+        let popupContent = `Water Source:<br>Lat: ${source.latitude}, Lng: ${source.longitude}<br>${source.description || ''}`;
+
+        if (isUserNGO) {
+            // Show delete option for NGO users (optional)
+            popupContent += `<br><button onclick="deleteSource(${source.id})">🗑 Delete</button>`;
+        }
+
+        marker.bindPopup(popupContent);
+    });
+
+    // Function to handle map clicks for marking water sources (only for NGOs)
+    function onMapClick(e) {
+        if (!isUserNGO) {
+            alert("Only NGO users can mark a water source.");
+            return;
+        }
+
+        const lat = e.latlng.lat.toFixed(5);
+        const lng = e.latlng.lng.toFixed(5);
+        const description = prompt("Add a short note for this water source (optional):");
+
+        if (description === null) return;
+
+        // Add a marker to the map where the water source was clicked
+        L.marker(e.latlng).addTo(map)
+            .bindPopup(`Water source added at:<br>Lat: ${lat}, Lng: ${lng}<br>${description || ''}`)
+            .openPopup();
+
+        // Send the new water source data to the backend
+        fetch("/save-water-source/", {
+            method: "POST",
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': '{{ csrf_token }}'
+            },
+            body: JSON.stringify({ lat: lat, lng: lng, description: description })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status !== 'success') {
+                alert("Failed to save water source.");
+            }
+        });
+    }
+
+    // Function to handle deleting a water source (only for NGOs)
+    function deleteSource(sourceId) {
+        if (!confirm("Are you sure you want to delete this water source?")) return;
+
+        fetch(`/delete-water-source/${sourceId}/`, {
+            method: "POST",
+            headers: {
+                'X-CSRFToken': '{{ csrf_token }}'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'success') {
+                alert("Water source deleted.");
+                location.reload();
+            } else {
+                alert("Failed to delete water source.");
+            }
+        });
+    }
+
+    // Bind the map click event
+    map.on('click', onMapClick);
+</script>
+{% endblock %}

@@ -1,0 +1,187 @@
+﻿{% extends "base.html" %}
+{% block title %}Rainwater Harvesting{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <title>Rainwater Harvesting Guide</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f0f9ff;
+      color: #333;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #0077b6;
+      color: white;
+      padding: 1rem 2rem;
+      text-align: center;
+    }
+
+    h1, h2, h3 {
+      color: #023e8a;
+    }
+
+    section {
+      max-width: 900px;
+      margin: auto;
+      padding: 2rem;
+      background-color: white;
+      margin-top: 1rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    ul {
+      padding-left: 1.5rem;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    .formula {
+      background: #e0f7fa;
+      padding: 1rem;
+      border-left: 4px solid #00b4d8;
+      font-style: italic;
+      margin: 1rem 0;
+    }
+
+    .note {
+      background: #fffae6;
+      padding: 1rem;
+      border-left: 4px solid #ffc107;
+      margin: 1rem 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+      color: #555;
+    }
+
+    @media (max-width: 600px) {
+      section {
+        padding: 1rem;
+      }
+    }
+
+    .ngo-list {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    .ngo-list li {
+      margin-bottom: 1rem;
+    }
+
+    .ngo-list a {
+      color: #0077b6;
+      text-decoration: none;
+    }
+
+    .ngo-list a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Rainwater Harvesting Guide</h1>
+  <p>Water for the Future — Store Every Drop</p>
+</header>
+
+<section>
+  <h2>🌧️ What is Rainwater Harvesting?</h2>
+  <p>Rainwater harvesting is the collection and storage of rainwater from rooftops, land surfaces, or rock catchments using simple tools and techniques.</p>
+</section>
+
+<section>
+  <h2>✅ Benefits</h2>
+  <ul>
+    <li>Reduces water bills</li>
+    <li>Decreases demand on groundwater</li>
+    <li>Helps in flood prevention</li>
+    <li>Improves groundwater levels</li>
+    <li>Reduces soil erosion</li>
+    <li>Ensures water availability during dry seasons</li>
+  </ul>
+</section>
+
+<section>
+  <h2>🛠️ Types of Systems</h2>
+  <h3>1. Rooftop Rainwater Harvesting</h3>
+  <p>Collects rainwater from roofs and directs it to tanks or recharge pits.</p>
+  <ul>
+    <li>Catchment (Roof)</li>
+    <li>Gutters and Downpipes</li>
+    <li>First Flush System</li>
+    <li>Filtration Unit</li>
+    <li>Storage Tank</li>
+  </ul>
+
+  <h3>2. Surface Runoff Harvesting</h3>
+  <p>Captures water from open spaces like roads or parks into storage or recharge wells.</p>
+</section>
+
+<section>
+  <h2>🧱 How to Set It Up</h2>
+  <ol>
+    <li><strong>Catchment Area:</strong> Use a clean roof surface.</li>
+    <li><strong>Gutters:</strong> Install sloped pipes to carry rainwater.</li>
+    <li><strong>First Flush:</strong> Avoid the first rainwater from entering the tank.</li>
+    <li><strong>Filter:</strong> Use sand/charcoal/gravel to remove impurities.</li>
+    <li><strong>Storage:</strong> Use tanks with lids, taps, and overflow.</li>
+    <li><strong>Distribution:</strong> Use pumps or gravity to use the water.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>🧮 Harvesting Formula</h2>
+  <div class="formula">
+    Harvested Water (litres) = Rainfall (mm) × Roof Area (sqm) × 0.9
+    <br><br>
+    Example: 100mm rain × 50 sqm roof = <strong>4,500 litres</strong>
+  </div>
+</section>
+
+<section>
+  <h2>💧 Maintenance Tips</h2>
+  <ul>
+    <li>Clean roof and gutters monthly</li>
+    <li>Clean storage tank and filters every 6 months</li>
+    <li>Check for mosquito breeding</li>
+    <li>Prevent algae and mold buildup</li>
+    <li>Repair leaks promptly</li>
+  </ul>
+</section>
+
+<section>
+  <h2>🧠 Pro Tips</h2>
+  <ul>
+    <li>Use UV purifier if water is for drinking</li>
+    <li>Install mesh to block debris</li>
+    <li>Paint tank with anti-algae paint</li>
+    <li>Connect overflow to garden or recharge pit</li>
+  </ul>
+</section>
+
+<section>
+  <h2>🌱 Government Support (India)</h2>
+  <p>Programs like <strong>Jal Shakti Abhiyan</strong> promote rainwater harvesting. Some cities offer tax rebates and subsidies for installations.</p>
+</section>
+
+<section>
+  <h2>🤝 NGOs Supporting Rainwater Harvesting in India</h2>
+  <ul class="ngo-list">
+    <li><a href="https://www.smsfoundation.org/" target="_blank" rel="noopener">Sehgal Foundation</a> – Works with communities to harvest and store rainwater by building and restoring infrastructure in villages.</li>
+    <li><a href="https://www.rain-drop.org/en/who-we-are/" target="_blank" rel="noopener">Rain Drop</a> – A French NGO aiding Indian rural families by constructing water harvesting ponds and promoting sustainable agriculture.</li>
+    <li>
+
+</div>
+{% endblock %}

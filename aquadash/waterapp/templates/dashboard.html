@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Water Quality Dashboard - AquaDash{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center mb-5">Water Quality Monitor</h2>
+    <div class="row text-center g-4">
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Temperature</h5>
+            <p class="display-6" id="tempValue">-- °C</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">pH Level</h5>
+            <p class="display-6" id="phValue">--</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Water Level</h5>
+            <p class="display-6" id="waterLevel">--%</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="text-center text-muted mt-4">Last updated: <span id="lastUpdated">--</span></p>
+  </div>
+</section>
+
+<script>
+  function getRandomInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  function updateDashboard() {
+    document.getElementById("tempValue").innerText = getRandomInt(20, 30) + " °C";
+    document.getElementById("phValue").innerText = (Math.random() * (8.5 - 6.5) + 6.5).toFixed(1);
+    document.getElementById("waterLevel").innerText = getRandomInt(40, 100) + "%";
+    const now = new Date();
+    document.getElementById("lastUpdated").innerText = now.toLocaleTimeString();
+  }
+
+  updateDashboard();
+  setInterval(updateDashboard, 5000);
+</script>
+{% endblock %}

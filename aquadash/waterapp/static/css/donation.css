@@ -1,0 +1,65 @@
+.donation-hero {
+    background-image: url('../images/donation.jpg');
+        background-size: cover;
+    background-position: center;
+    height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .donation-overlay {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(12px);
+    padding: 2rem;
+    border-radius: 20px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  }
+  
+  .donation-title {
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+  
+  .donation-subtitle {
+    color: #444;
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+  }
+  
+  .donation-form input,
+  .donation-form select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    margin: 0.5rem 0;
+    border: none;
+    border-radius: 10px;
+    background: #f8f8f8;
+    font-size: 1rem;
+  }
+  
+  .donation-form button {
+    background: linear-gradient(135deg, #70c1b3, #b2f7ef);
+    color: #fff;
+    padding: 0.8rem 2rem;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  
+  .donation-form button:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #55a79c, #98e8e2);
+  }
+  

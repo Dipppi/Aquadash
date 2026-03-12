@@ -1,0 +1,14 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\aquadash",
+    "\\waterapp",
+    "\\waterapp\\static",
+    "\\waterapp\\static\\css",
+    "\\waterapp\\static\\images",
+    "\\waterapp\\static\\js",
+    "\\waterapp\\templates"
+  ],
+  "SelectedNode": "\\waterapp\\migrations",
+  "PreviewInSolutionExplorer": false
+}

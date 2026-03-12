@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}New Forum Post{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h2 class="mb-4">Start a New Discussion 💬</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Post</button>
+        <a href="{% url 'forum' %}" class="btn btn-secondary ms-2">Cancel</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}AquaDash - Home{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<style>
+  .home-hero {
+    background-image: url("{% static 'images/water-bg.jpg' %}");
+    background-size: cover;
+    background-position: center;
+    padding: 100px 0;
+    color: white;
+    text-align: center;
+  }
+</style>  
+
+<section class="home-hero">
+  <div class="hero-content">
+    <h1 class="hero-text">Clean Water, Healthier Tomorrow</h1>
+    <p>Empowering communities with accessible water solutions.</p>
+    <a href="{% url 'services' %}" class="cta-button">Explore Services</a>
+  </div>
+</section>
+{% endblock %}

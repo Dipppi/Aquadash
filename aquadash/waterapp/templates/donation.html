@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Donate - AquaDash{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/donation.css' %}">
+<div class="donation-hero">
+  <div class="donation-overlay">
+    <div class="donation-container">
+      <h1 class="donation-title">Support Clean Water Access 💧</h1>
+      <p class="donation-subtitle">Your donation can bring safe, clean water to those in need.</p>
+      
+      <form method="POST" class="donation-form">
+        {% csrf_token %}
+        
+        <input type="text" name="name" placeholder="Full Name" required>
+        <input type="email" name="email" placeholder="Email Address" required>
+        <input type="number" step="0.01" name="amount" placeholder="Custom Amount (₹)" required>
+        
+        <button type="submit">Donate Now</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

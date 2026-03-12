@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Services - AquaDash{% endblock %}
+
+{% block content %}
+<section class="services-section py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center mb-5">Our Services</h2>
+    <div class="row g-4">
+      <div class="col-md-3">
+        <div class="card h-100 text-center shadow-sm">
+          <div class="card-body">
+            <h3 class="card-title">Water Source Mapping</h3>
+            <p class="card-text">Locate nearby water sources using our interactive map.</p>
+            <a href="{% url 'water_map' %}" class="btn btn-primary mt-3">Explore Map</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100 text-center shadow-sm">
+          <div class="card-body">
+            <h3 class="card-title">Water Purification</h3>
+            <p class="card-text">Learn how to purify water using simple techniques.</p>
+            <a href="{% url 'purification_guide' %}" class="btn btn-primary mt-3">Learn More</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100 text-center shadow-sm">
+          <div class="card-body">
+            <h3 class="card-title">Rainwater Harvesting</h3>
+            <p class="card-text">Discover how to collect and store rainwater.</p>
+            <a href="{% url 'rainwater_harvesting' %}" class="btn btn-primary mt-3">Get Started</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100 text-center shadow-sm">
+          <div class="card-body">
+            <h3 class="card-title">Water Quality Monitor</h3>
+            <p class="card-text">Track temperature, purity, and water levels in real-time with our virtual sensors.</p>
+            <a href="{% url 'dashboard' %}" class="btn btn-primary mt-3">View Dashboard</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
